@@ -1,3 +1,5 @@
+## QueryMappings project wiki
+
 This documentation covers QueryMappings project.
 
 You may want to get familiar with this project if you are using Entity Framework in your projects as ORM solution.
