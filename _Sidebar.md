@@ -1,4 +1,5 @@
 **QueryMappins Docs**
+* Why mappings?
 * [Quick Start](https://github.com/DevTeamHub/QueryMappings/wiki/Quick-Start)
 * IMappingStorage
 * Expression Mapping
