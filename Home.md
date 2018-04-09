@@ -1,4 +1,4 @@
-## QueryMappings project wiki
+###  QueryMappings project wiki
 
 This documentation covers QueryMappings project.
 
