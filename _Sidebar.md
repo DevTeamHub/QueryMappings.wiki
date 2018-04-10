@@ -3,7 +3,7 @@
 * [Quick Start](https://github.com/DevTeamHub/QueryMappings/wiki/Quick-Start)
 * [Descriptions and Mappings Storage](https://github.com/DevTeamHub/QueryMappings/wiki/IMappingsStorage)
 * [Registration](https://github.com/DevTeamHub/QueryMappings/wiki/Registration)
-* Expression Mapping
+* [Expression Mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Expression-Mappings)
 * Parameterized Mapping
 * Query Mapping
 * Parameterized Query Mapping
@@ -11,7 +11,7 @@
 
 **Code examples (advanced cases)**
 * Configuration
-* Expression Mapping
+* [Expression Mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Advanced-Expression-Mappings)
 * Parameterized Mapping
 * Query Mapping
 * Parameterized Query Mapping
