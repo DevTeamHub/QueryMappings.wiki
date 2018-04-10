@@ -30,3 +30,5 @@ You can apply mapping to IQueryable by using IQueryable extension method AsQuery
 IQueryable<Appartments> query = null;
 var list = query.AsQuery<Appartment, AppartmentShortModel>().ToList();
 ``` 
+
+To see more advanced examples please check [Advanced Expression Mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Advanced-Expression-Mappings)
