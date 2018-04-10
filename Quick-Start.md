@@ -3,7 +3,7 @@ There are a few simple steps to start using QeryMappings:
 * Register mappings using MappingsConfiguration class
 * Apply mappings using AsQuery method
 
-1. Describe mappings in instances of IMappingsStorage interface. 
+##Describe mappings in instances of IMappingsStorage interface.
 
 All mappings should be described in Setup method of IMappingsStorage class.
 Just implement IMappingsStorage interface method Setup and call MappingsList.Add method inside of it to add new mappings.
