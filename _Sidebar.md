@@ -5,7 +5,7 @@
 * [Registration](https://github.com/DevTeamHub/QueryMappings/wiki/Registration)
 * [Expression Mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Expression-Mappings)
 * [Parameterized Mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Parameterized-Mapping)
-* Query Mapping
+* [Query Mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Query-Mapping)
 * Parameterized Query Mapping
 * Named Mappings
 
