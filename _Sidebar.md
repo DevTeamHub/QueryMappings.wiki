@@ -7,7 +7,7 @@
 * [Parameterized Mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Parameterized-Mapping)
 * Query Mapping
 * Parameterized Query Mapping
-* Apply mapping
+* Named Mappings
 
 **Code examples (advanced cases)**
 * Configuration
@@ -15,6 +15,7 @@
 * [Parameterized Mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Advanced-Parameterized-Mapping)
 * Query Mapping
 * Parameterized Query Mapping
+* Named Mappings
 
 **Exceptions FAQ**
 * Configuration Exceptions
