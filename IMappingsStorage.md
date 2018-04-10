@@ -1,6 +1,6 @@
 Before you can start using mappings you need to **describe** and to **register** them.
 
-### Describe Mappings
+### Mappings Descriptions
 
 MappingsList class is used to describe mappings. You can use its Add<TFrom, TTo> method to describe new mapping:
 ```C#
@@ -27,7 +27,7 @@ public interface IMappingsStorage
     void Setup();
 }
 ``` 
-You can have whatever you want number of Storages. Theoretically you can even have only one Storage with hundreds of mappings in it, but it will be really difficult to navigate in such a big class. The rule of thumb is to separate your mappings by some logical criteria. In most of the cases you will have more than one mapping for every Entity. So it's a good idea to have a separate Storage for every Entity you have.
+You can have whatever you want number of IMappingsStorage implementations. Theoretically you can even have only one IMappingsStorage implementation with hundreds of mappings in it, but it will be really difficult to navigate in such a big class. The rule of thumb is to separate your mappings by some logical criteria. In most of the cases you will have more than one mapping for every Entity. So it's a good idea to have a separate Storage for every Entity you have.
 
 ```C#
     public class AddressMappings: IMappingsStorage
@@ -81,4 +81,4 @@ You can have whatever you want number of Storages. Theoretically you can even ha
         }
     }
 ```
-You can put Storages in any place in your solution. They will be found during registration stage with reflection. It's the only place in the project where reflection is used. But because registration stage is happening during application start it doesn't add any overhead to the application in runtime.
+You can put Storage classes in any place in your solution. They will be found during registration stage with reflection. It's the only place in the project where reflection is used. But because registration stage is happening during application start it doesn't add any overhead to the application in runtime.
