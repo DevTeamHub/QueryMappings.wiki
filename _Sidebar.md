@@ -1,7 +1,7 @@
 **QueryMappings Docs**
 * [Why mappings?](https://github.com/DevTeamHub/QueryMappings/wiki/Why-mappings%3F)
 * [Quick Start](https://github.com/DevTeamHub/QueryMappings/wiki/Quick-Start)
-* [Descriptions and Mappings Storage](https://github.com/DevTeamHub/QueryMappings/wiki/IMappingsStorage)
+* [Descriptions and Mappings Storage](https://github.com/DevTeamHub/QueryMappings/wiki/Descriptions-and-Mappings-Storage)
 * [Registration](https://github.com/DevTeamHub/QueryMappings/wiki/Registration)
 * [Expression Mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Expression-Mappings)
 * [Parameterized Mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Parameterized-Mapping)
