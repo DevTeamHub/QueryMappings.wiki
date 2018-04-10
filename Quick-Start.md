@@ -30,14 +30,14 @@ Every mapping is just a simple Expression that describes how we need to map one 
 2. Register mappings using MappingsConfiguration class
 
 Just pass into method list of assemblies where your IMappingStorage implementations are located:
-`
+```C#
 MappingsConfiguration.Register(typeof(AddressMappings).Assembly);
-`
+```
 3. Apply mappings using AsQuery method
 
 Library provides IQueryable extension method - AsQuery. Use it to apply mapping on IQueryable instance:
-`
+```C#
 IQueryable<Address> query = ...
 var models = query.AsQuery<Address, AddressModel>().ToList(); 
-`
+```
 
