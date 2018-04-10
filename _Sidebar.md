@@ -13,8 +13,8 @@
 * Configuration
 * [Expression Mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Advanced-Expression-Mappings)
 * [Parameterized Mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Advanced-Parameterized-Mapping)
-* [Advanced Query Mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Advanced-Query-Mappings)
-* Parameterized Query Mapping
+* [Query Mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Advanced-Query-Mappings)
+* [Parameterized Query Mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Advanced-Parameterized-Query-Mapping)
 * Named Mappings
 
 **Exceptions FAQ**
