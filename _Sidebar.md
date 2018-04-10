@@ -4,7 +4,7 @@
 * [Descriptions and Mappings Storage](https://github.com/DevTeamHub/QueryMappings/wiki/IMappingsStorage)
 * [Registration](https://github.com/DevTeamHub/QueryMappings/wiki/Registration)
 * [Expression Mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Expression-Mappings)
-* Parameterized Mapping
+* [Parameterized Mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Parameterized-Mapping)
 * Query Mapping
 * Parameterized Query Mapping
 * Apply mapping
