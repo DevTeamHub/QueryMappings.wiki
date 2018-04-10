@@ -1,4 +1,4 @@
-There are 4 available type of mappings: Expression mapping, Parameterized Mapping, Query Mapping and Parameterized Query Mapping. 
+There are 4 available types of mappings: Expression mapping, Parameterized Mapping, Query Mapping and Parameterized Query Mapping. 
 
 Expression Mapping is the simplest mapping from these 4. But in 90% of all cases, that's all that you need. In some rare cases you may need Parameterized, Query mappings and Parameterized Query mappings.
 
