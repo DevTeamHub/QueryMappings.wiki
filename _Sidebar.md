@@ -1,4 +1,4 @@
-**QueryMappins Docs**
+**QueryMappings Docs**
 * [Why mappings?](https://github.com/DevTeamHub/QueryMappings/wiki/Why-mappings%3F)
 * [Quick Start](https://github.com/DevTeamHub/QueryMappings/wiki/Quick-Start)
 * [Descriptions and Mappings Storage](https://github.com/DevTeamHub/QueryMappings/wiki/IMappingsStorage)
