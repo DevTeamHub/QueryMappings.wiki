@@ -12,7 +12,7 @@
 **Code examples (advanced cases)**
 * Configuration
 * [Expression Mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Advanced-Expression-Mappings)
-* Parameterized Mapping
+* [Parameterized Mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Advanced-Parameterized-Mapping)
 * Query Mapping
 * Parameterized Query Mapping
 
