@@ -9,7 +9,7 @@ All mappings should be described in Setup method of IMappingsStorage class.
 Just implement IMappingsStorage interface method Setup and call MappingsList.Add method inside of it to add new mappings.
 Every mapping is just a simple Expression that describes how we need to map one model to another:
 
-`
+```C#
     public class AddressMappings : IMappingsStorage
     {
         public void Setup()
@@ -26,7 +26,7 @@ Every mapping is just a simple Expression that describes how we need to map one 
             });
         }
     }
-`
+```
 2. Register mappings using MappingsConfiguration class
 
 Just pass into method list of assemblies where your IMappingStorage implementations are located:
