@@ -5,9 +5,9 @@ There are a few simple steps to start using QueryMappings:
 
 ### 1. Describe mappings by implementing IMappingsStorage interface.
 
-All mappings should be described in Setup method of IMappingsStorage class.
-Just implement IMappingsStorage interface method Setup and call MappingsList.Add method inside of it to add new mappings.
-Every mapping is just a simple Expression that describes how we need to map one model to another:
+All mappings should be described in Setup method of IMappingsStorage implementation.
+Just implement **Setup** method and use **MappingsList** class to add new mappings.
+Every mapping is just a simple Expression that describes how we want to map one model to another:
 
 ```C#
     public class AddressMappings : IMappingsStorage
