@@ -9,7 +9,7 @@
 * Parameterized Query Mapping
 * Apply mapping
 
-**Code examples**
+**Code examples (advanced cases)**
 * Configuration
 * Expression Mapping
 * Parameterized Mapping
