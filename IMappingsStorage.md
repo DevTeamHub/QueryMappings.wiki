@@ -81,4 +81,4 @@ You can have whatever you want number of Storages. Theoretically you can even ha
         }
     }
 ```
-Storages can be placed at any place in your project. They will be found during registration stage with reflection. It's the only place in the project where reflection is used. But because registration stage is happening during application start it doesn't add any overhead to the application in runtime.
+You can put Storages in any place in your solution. They will be found during registration stage with reflection. It's the only place in the project where reflection is used. But because registration stage is happening during application start it doesn't add any overhead to the application in runtime.
