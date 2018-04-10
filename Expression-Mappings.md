@@ -27,7 +27,7 @@ MappingsList.Add<Appartment, AppartmentShortModel>(x => new AppartmentShortModel
 
 You can apply mapping to IQueryable by using IQueryable extension method AsQuery:
 ```C#
-IQueryable<Appartments> query = null;
+IQueryable<Appartments> query = ...;
 var list = query.AsQuery<Appartment, AppartmentShortModel>().ToList();
 ``` 
 
