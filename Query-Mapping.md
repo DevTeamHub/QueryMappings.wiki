@@ -1,6 +1,6 @@
 Query Mapping is a mapping type that injects EF Context into mapping expression, so you can write more advanced and optimized queries.
 
-Parameterized mapping is a function that takes 2 input arguments: source IQueryable instance and injected instance of EF Context. Returned expression describes how one model can be mapped to another model. 
+Query mapping is a function that takes 2 input arguments: source IQueryable instance and injected instance of EF Context. Returned expression describes how one model can be mapped to another model. 
 
 ContextResolverFunction should be registered to make it possible to inject EF Context. Please see how to register ContextResolverFunction [here](https://github.com/DevTeamHub/QueryMappings/wiki/Registration).
 
