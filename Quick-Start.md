@@ -1,9 +1,9 @@
-There are a few simple steps to start using QeryMappings:
+There are a few simple steps to start using QueryMappings:
 * Describe mappings in instances of IMappingsStorage interface. 
 * Register mappings using MappingsConfiguration class
 * Apply mappings using AsQuery method
 
-### 1. Describe mappings in instances of IMappingsStorage interface.
+### 1. Describe mappings by implementing IMappingsStorage interface.
 
 All mappings should be described in Setup method of IMappingsStorage class.
 Just implement IMappingsStorage interface method Setup and call MappingsList.Add method inside of it to add new mappings.
@@ -27,13 +27,13 @@ Every mapping is just a simple Expression that describes how we need to map one 
         }
     }
 ```
-2. Register mappings using MappingsConfiguration class
+### 2. Register mappings using MappingsConfiguration class
 
 Just pass into method list of assemblies where your IMappingStorage implementations are located:
 ```C#
 MappingsConfiguration.Register(typeof(AddressMappings).Assembly);
 ```
-3. Apply mappings using AsQuery method
+### 3. Apply mappings using AsQuery method
 
 Library provides IQueryable extension method - AsQuery. Use it to apply mapping on IQueryable instance:
 ```C#
