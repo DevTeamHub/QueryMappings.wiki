@@ -22,3 +22,4 @@ IQueryable<Appartments> query = ...;
 var arguments = new AppartmentsArguments { UnitOfMeasure = "sq ft" };
 var list = query.AsQuery<Appartment, AppartmentShortModel, AppartmentsArguments>(arguments).ToList();
 ```
+To see more advanced examples please check [Advanced Parameterized Mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Advanced-Parameterized-Mapping)
