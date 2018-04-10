@@ -35,7 +35,7 @@ MappingsConfiguration.Register(typeof(AddressMappings).Assembly);
 ```
 ### 3. Apply mappings using AsQuery method
 
-Library provides IQueryable extension method - AsQuery. Use it to apply mapping to IQueryable instance:
+Library provides IQueryable extension method - AsQuery. Use it to apply mapping to IQueryable interface:
 ```C#
 IQueryable<Address> query = ...
 var models = query.AsQuery<Address, AddressModel>().ToList(); 
