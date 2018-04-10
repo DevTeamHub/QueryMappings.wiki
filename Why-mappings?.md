@@ -8,7 +8,7 @@ We want to minimize amount of code that needs to be changed. It will save develo
 
 You may ask yourself, why don't just write some simple methods like this:
 
-`
+```C#
 public PersonModel ConvertPersonToPersonModel(Person entity) 
 {
    return new PersonModel
@@ -24,7 +24,7 @@ public AddressModel ConvertAddressToAddressModel(Address entity)
        // mapping logic goes here 
    }
 }
-`
+```
 
 Well, it will work. But there is one problem with this code: it's not generic. Why is it problem? If you are not going to build some reusable or extendable functionality with this code then there is no actually any problem. But what if you have some repetitive logic in your business layer, some logic that is the same for most of the entities. Generic code provides **reusability**.
 
@@ -34,26 +34,26 @@ This task contains two subtasks:
  2. Send this data to external API. API has its own format of input data.
 
 Pagination is a quite general tasks: you need to grab data from database, apply different filters and Skip / Take arguments to extract only one page of data:
-`
+```C#
 public IQueryable<TEntity> Pagination<TEntity>(int skip, int take) 
 {
    // pagination code goes here
 } 
-`
+```
 Sending request to external API is a general task too: we construct Business Model with the same format as requested by API and send this model using HttpClient:
-`
+```C#
 public void SendRequest<TModel>(TModel model) 
 {
    // sending request here
 } 
-`
+```
  We can use both methods for every Entity and every Model in solution, because they are generic. Only one step that is left is how convert our TEntity to TModel. In generic context we can't just use simple methods like ConvertPersonIntoPersonModel. We need some generic method like ConvertEntityToModel<TEntity, TModel>:
-`
+```C#
 public TModel CovertEntityToModel<TEntity, TModel>(TEntity model) 
 {
    // make magic
 } 
-`    
+```    
 First option, how we can resolve it - just to pass callback method from external method, but it's a standard anti pattern that will bring callbacks hell. What if we need 2 different mappings in this method? Or 5? And what if we want to build some another generic method that is going to use our current one, we will need to pass callbacks all the way down.
  
 Another approach is to use some simple switch inside of generic method. But even average application usually has hundreds of mappings, so it's going to be quite big switch statement. Plus switch statements aren't **extendable**...
@@ -72,22 +72,22 @@ Default AutoMapper behavior maps fields using name conventions: fields with the 
 2. Overcomplicated API 
 
 Let's assume we are going to avoid first point with AutoMapper and going to map properties between models explicitly.
-`
+```C#
 cfg.CreateMap<CalendarEvent, CalendarEventForm>()
     .ForMember(dest => dest.EventDate, opt => opt.MapFrom(src => src.Date))
     .ForMember(dest => dest.EventHour, opt => opt.MapFrom(src => src.Hour))
     .ForMember(dest => dest.EventMinute, opt => opt.MapFrom(src => src.Minute))
-`
+```
 We've only mapped 3 fields here, but it looks really complex. API can be much simpler. 
 
 3. Weakly typed conversions 
 
 Even when we use explicit mappings, it's not strongly typed and won't save us from error in runtime: 
 The next code will compile without problems even if YearString property can't be converted into Int type.
-`
+```C#
 cfg.CreateMap<CalendarEvent, CalendarEventForm>()
     .ForMember(dest => dest.YearInt, opt => opt.MapFrom(src => src.YearString))
-`
+```
 
 4. Reflection 
 
