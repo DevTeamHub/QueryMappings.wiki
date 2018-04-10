@@ -15,7 +15,6 @@
 * Parameterized Mapping
 * Query Mapping
 * Parameterized Query Mapping
-* Apply mapping
 
 **Exceptions FAQ**
 * Configuration Exceptions
