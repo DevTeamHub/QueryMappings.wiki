@@ -31,4 +31,4 @@ IQueryable<Appartments> query = ...;
 var list = query.AsQuery<Appartment, AppartmentShortModel>().ToList();
 ``` 
 
-To see more advanced examples please check [Advanced Mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Advanced-Cases)
+To see more advanced examples please check [Advanced cases](https://github.com/DevTeamHub/QueryMappings/wiki/Advanced-Cases)
