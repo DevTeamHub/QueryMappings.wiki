@@ -12,4 +12,4 @@
 
 **Exceptions FAQ**
 * [Configuration Exceptions](https://github.com/DevTeamHub/QueryMappings/wiki/Configuration-Exceptions)
-* Incorrect usage of mappings
+* [Incorrect usage of mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Incorrect-usage-of-mappings)
