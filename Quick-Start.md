@@ -29,7 +29,7 @@ Every mapping is just a simple Expression that describes how we want to map one 
 ```
 ### 2. Register mappings using MappingsConfiguration class
 
-Just pass list of assemblies where your IMappingStorage implementations are located into **Register** method:
+Just pass list of assemblies where your IMappingStorage implementations are located into **Register** method of **MappingsConfiguration** class:
 ```C#
 MappingsConfiguration.Register(typeof(AddressMappings).Assembly);
 ```
