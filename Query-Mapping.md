@@ -38,6 +38,6 @@ The important note is that context type is a required argument in this version o
 builder.RegisterType<RentalContext>().As<IDbContext>().Keyed<IDbContext>(ContextType.Rental);
 builder.RegisterType<SecurityContext>().Keyed<IDbContext>(ContextType.Security);
 ``` 
-Different contexts registered with different keys. ContextResolverFunction has input argument as context key, so it will resolve context using passed into AsQuery method context key and will inject correct type of EF Context.
+Different contexts registered with different keys and **ContextResolverFunction** gets context key as an input argumen, so it will resolve context using passed into AsQuery method context key and will inject correct type of EF Context.
 
 Even if application has only one context, context key is required argument.
