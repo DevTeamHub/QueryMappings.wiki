@@ -38,6 +38,6 @@ MappingsConfiguration.Register(typeof(AddressMappings).Assembly);
 Library provides IQueryable extension method - AsQuery. Use it to apply mapping to IQueryable interface:
 ```C#
 IQueryable<Address> query = ...
-var models = query.AsQuery<Address, AddressModel>().ToList(); 
+List<AddressModel> models = query.AsQuery<Address, AddressModel>().ToList(); 
 ```
 
