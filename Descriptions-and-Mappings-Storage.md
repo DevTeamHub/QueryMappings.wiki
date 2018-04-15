@@ -2,7 +2,7 @@ Before you can start using mappings you need to **describe** and to **register**
 
 ### Mappings Descriptions
 
-MappingsList class is used to describe mappings. You can use its Add<TFrom, TTo> method to describe new mapping:
+MappingsList class is used to describe mappings. You can use its **Add<TFrom, TTo>** method to describe new mapping:
 ```C#
 MappingsList.Add<Address, AddressModel>(x => new AddressModel
 {
