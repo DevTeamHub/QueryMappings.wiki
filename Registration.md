@@ -14,7 +14,7 @@ Let's assume that our EF Context implements IDbContext interface and registered 
 ```C#
 builder.RegisterType<RentalContext>().As<IDbContext>().Keyed<IDbContext>(ContextType.Rental).InstancePerRequest();
 ```
-In this case our resolver function will be registered this way:
+In this case we can provide the next **ContextResolverFunction**
 ```C#
 ContextResolver<IDbContext>.RegisterResolver(type => _container.ResolveKeyed<IDbContext>(type));
 ```
