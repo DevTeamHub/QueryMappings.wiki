@@ -16,10 +16,10 @@ MappingsList.Add<Appartment, AppartmentModel, AppartmentsArguments>(args =>
     };
 });
 ```
-You can apply Parameterized Mapping to a query by using of of AsQuery overloads:
+You can apply Parameterized Mapping to a query by using one of AsQuery overloads:
 ```C#
 IQueryable<Appartments> query = ...;
 var arguments = new AppartmentsArguments { UnitOfMeasure = "sq ft" };
 var list = query.AsQuery<Appartment, AppartmentShortModel, AppartmentsArguments>(arguments).ToList();
 ```
-To see more advanced examples please check [Advanced Parameterized Mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Advanced-Parameterized-Mapping)
+To see more advanced examples please check [Advanced Mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Advanced-Cases)
