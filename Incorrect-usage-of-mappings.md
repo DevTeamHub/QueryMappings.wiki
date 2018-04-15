@@ -18,7 +18,7 @@ When you try to apply mapping expression to IQueryable interface, you can catch 
 
 * **Arguments can't be null for this overload of AsQuery method**
 
-  Arguments is required parameter, you can pass null instead of them. In the case when arguments is null, you probably need to register your mapping without arguments and use another version of _AsQuery_ method.
+  Arguments is required parameter, you can't pass null instead of them. In the case when arguments is null, you probably need to register your mapping without arguments and use another version of _AsQuery_ method.
 
 * **Context Key was null. In Current version Context Key is required parameter.**
 
