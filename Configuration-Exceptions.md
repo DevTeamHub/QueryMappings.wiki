@@ -7,7 +7,7 @@ To use QueryMappings you need to register all Storage classes with descriptions 
 * **Context Resolver wasn't registered for type {0}. To use Query Mappings you need to register context resolver function.**
 
   You probably registered mapping with injected EntityFramework context, but forgot to register ContextResolverFunction.
-If you are going to use mappings with injected EF Context, you need to register ContextResolverFunction. You can use any IoC container that you prefer. But QueryMappings should know how to inject context into your mapping. To make it possible you have to provide function that takes one argument (context key) and returns resolved EF Context instance (or its interface). If you have few different EF Contexts in your project, they all can inherit one common interface, and you can resolve specific context with help of context key. 
+If you are going to use mappings with injected EF Context, you need to register ContextResolverFunction. You can use any IoC container that you prefer, but QueryMappings should know how to inject context into your mapping. To make it possible, you have to provide function that takes one argument (context key) and returns resolved EF Context instance (or its interface). If you have few different EF Contexts in your project, they all can inherit one common interface, and you can resolve specific context with help of context key. 
 
 * **Exception has happened inside of Setup method invocation on IMappingStorage of type {0}**
 
