@@ -2,7 +2,7 @@ When you try to apply mapping expression to IQueryable interface, you can catch 
 
 * **Mapping from {0} to {1} was not found**
 
-  Mapping with direction, that you are trying to apply, wasn't found. It can happen because of a few different reasons. First, you may really forgot to register this mapping. Second, your IMappingStorage implementation that describes current mapping wasn't registered (check that IMappingStorage is located in one of assemblies that you registered at the starged of application. See more details [here](https://github.com/DevTeamHub/QueryMappings/wiki/Registration))
+  Mapping with direction, that you are trying to apply, wasn't found. It can happen because of a few different reasons. First, you may really forgot to register this mapping. Second, your IMappingStorage implementation, that describes current mapping, wasn't found (check that IMappingStorage is located in one of assemblies that you registered at the starged of application. See more details [here](https://github.com/DevTeamHub/QueryMappings/wiki/Registration))
 
 * **More than one mapping from {0} to {1} was found. If you have more than one mapping for the same model you can use Named Mappings (see documentation) or create different models for different mappings**
 
