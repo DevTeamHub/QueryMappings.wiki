@@ -11,5 +11,5 @@
 * [Advanced cases](https://github.com/DevTeamHub/QueryMappings/wiki/Advanced-Cases)
 
 **Exceptions FAQ**
-* Configuration Exceptions
+* [Configuration Exceptions](https://github.com/DevTeamHub/QueryMappings/wiki/Configuration-Exceptions)
 * Incorrect usage of mappings
