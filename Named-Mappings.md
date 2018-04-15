@@ -19,4 +19,4 @@ Every type of mapping can be registered as Named Mapping and every overload of A
 
 In general this situation happens quite seldom. Usually different models will have at least some minor differences and it's always a good idea to create 2 different models in this case (and maybe inherit one model from another).
 
-Use Named mappings only when models are actually the same and create new models even if they are differ at least on 1 field. 
+Use Named mappings only when models are actually the same and create new models even if they are different at least by 1 field. 
