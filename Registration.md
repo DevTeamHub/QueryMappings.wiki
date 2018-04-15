@@ -8,7 +8,7 @@ To register all mappings you need to use method **Register** of **MappingsConfig
 MappingsConfiguration.Register(typeof(AddressMappings).Assembly, typeof(AppartmentMappings).Assembly);
 ```  
 
-One of special features of QueryMappins library is to be able to inject Entity Framework context into some of your mappings. QueryMappings doesn't know anything about DI container that you are using, so you have to provide ContextResolverFunction if you want to be able inject context in your mappings.
+One of special features of QueryMappins library is to be able to inject Entity Framework context into some of your mappings. QueryMappings doesn't know anything about DI container that you are using, so you have to provide **ContextResolverFunction** if you want to be able to inject context in your mappings.
 
 Let's assume that our EF Context implements IDbContext interface and registered with Autofac next way:
 ```C#
