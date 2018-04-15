@@ -17,6 +17,6 @@ var list = query.AsQuery<Address, AddressSummaryModel>(MappingsNames.ShortAddres
 ```
 Every type of mapping can be registered as Named Mapping and every overload of AsQuery method takes additional non-required argument "name".
 
-In general this situation happens quite seldom. Usually models to map will have at least some minor differences and it's always better idea to created 2 different models (and maybe inherit one model from another).
+In general this situation happens quite seldom. Usually different models will have at least some minor differences and it's always better idea to created 2 different models (and maybe inherit one model from another).
 
 Use Named mappings only when models are actually the same and create new models even if they are differ at least on 1 field. 
