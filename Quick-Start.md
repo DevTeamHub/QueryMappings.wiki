@@ -1,7 +1,7 @@
 There are a few simple steps to start using QueryMappings:
-* Describe mappings in instances of IMappingsStorage interface. 
+* Describe mappings by implementing IMappingsStorage interface. 
 * Register mappings using MappingsConfiguration class
-* Apply mappings using AsQuery method
+* Apply mappings using AsQuery extension method
 
 ### 1. Describe mappings by implementing IMappingsStorage interface.
 
