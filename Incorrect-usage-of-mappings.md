@@ -6,7 +6,7 @@ When you try to apply mapping expression to IQueryable interface, you can catch 
 
 * **More than one mapping from {0} to {1} was found. If you have more than one mapping for the same model you can use Named Mappings (see documentation) or create different models for different mappings**
 
-  You probably have more than one mapping with the same direction across all of your IMappingStorage implementations and all of them doesn't have any name associated with them. You can have more than one mapping with the same direction only if you associate some unique name with every of mapping. Check [Named Mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Named-Mappings) for more details.  
+  You probably have more than one mapping with the same direction across all of your IMappingStorage implementations and all of them doesn't have any name associated with them. You can have more than one mapping with the same direction only if you associate some unique name with every of the mappings. Check [Named Mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Named-Mappings) for more details.  
 
 * **A few mappings from {0} to {1} were found, but 'name' argument wasn't passed into method. Can't choose correct one. Please pass 'name' argument explicitly**
 
