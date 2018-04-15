@@ -1,6 +1,6 @@
 After you described mappings with help of MappingsList class and put all descriptions inside of Storage instances, you need to register your mappings.
 
-Registration stage is the only stage that is using reflection and it should be done at the start of your application. During registration stage all mappings will be uploaded into memory and will be available during the whole application lifecycle.
+Registration stage is the only stage that is using reflection, so registration should be done at the start of your application. During registration stage all mappings will be uploaded into memory and will be available during the whole application lifecycle.
 
 To register all mappings you need to use method Register of MappingsConfiguration class. You need to provide all assemblies where yours IMappingStorage implementations are located.
 
