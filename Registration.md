@@ -2,7 +2,7 @@ After you described mappings with help of MappingsList class and put all descrip
 
 Registration stage is the only stage that is using reflection, so registration should be done at the start of your application. During registration stage all mappings will be uploaded into memory and will be available during the whole application lifecycle.
 
-To register all mappings you need to use method Register of MappingsConfiguration class. You need to provide all assemblies where yours IMappingStorage implementations are located.
+To register all mappings you need to use method **Register** of **MappingsConfiguration** class. You need to provide all assemblies where yours **IMappingStorage** implementations are located.
 
 ```C#
 MappingsConfiguration.Register(typeof(AddressMappings).Assembly, typeof(AppartmentMappings).Assembly);
