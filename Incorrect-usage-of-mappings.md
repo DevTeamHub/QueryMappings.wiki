@@ -26,5 +26,5 @@ When you try to apply mapping expression to IQueryable interface, you can catch 
 
 * **Exception has happened on attempt to apply mapping. See the Inner Exception for more details**
 
-  Some general exception has happened when mapping was applied to IQuerybale interface. That means that mapping was successfully found and correct version of mapping is being used, but some other error has happened. Please see Inner Exception to find more details.
+  Some general exception has happened when mapping was applied to IQuerybale interface. That means mapping was successfully found and correct version of mapping is being used, but some other error has happened. Please see Inner Exception to find more details.
 
