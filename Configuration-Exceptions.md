@@ -19,6 +19,6 @@ If you are going to use mappings with injected EF Context, you need to register 
 
 * **Exception has happened during mappings initialization. Please see Inner Exception to find more details.**
 
-  Common message that only shows that something went wrong during mapping initialization. This problem may not be connected with QueryMappings library itself. Please check Inner Exception for more details.
+  This is a common message that only shows that something went wrong during mapping initialization. This problem may not be connected with QueryMappings library itself. Please check Inner Exception for more details.
 
 You can find more info [here](https://github.com/DevTeamHub/QueryMappings/wiki/Registration).   
