@@ -1,6 +1,6 @@
 There are 4 available types of mappings: Expression mapping, Parameterized Mapping, Query Mapping and Parameterized Query Mapping. 
 
-Expression Mapping is the simplest mapping from these 4. But in 90% of all cases, that's all that you need. In some rare cases you may need Parameterized, Query mappings and Parameterized Query mappings.
+Expression Mapping is the simplest mapping from these 4. But in 90% of all cases, that's all that you need. In some rare cases you may need Parameterized, Query and Parameterized Query mappings.
 
 Expression mapping is a simple expression and describes how one model can be mapped to another:
 ```C#
