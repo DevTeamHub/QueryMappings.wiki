@@ -24,7 +24,7 @@ MappingsList.Add<Appartment, AppartmentReviewsModel, IDbContext>((query, context
         }).ToList()
     });
 ```
-In example context of type IDbContext will be injected in mapping function. Assuming that we are using Autofac as IoC container, ContextResolverFunction can be registered next way:
+In previous example context of type IDbContext will be injected in mapping function. Assuming that we are using Autofac as IoC container, ContextResolverFunction can be registered next way:
 ```C#
 ContextResolver<IDbContext>.RegisterResolver(type => _container.ResolveKeyed<IDbContext>(type));
 ```
