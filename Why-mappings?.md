@@ -54,35 +54,35 @@ public TModel CovertEntityToModel<TEntity, TModel>(TEntity model)
    // make magic
 } 
 ```    
-First option, how we can resolve it - just to pass callback method from external method, but it's a standard anti pattern that will bring callbacks hell. What if we need 2 different mappings in this method? Or 5? And what if we want to build some another generic method that is going to use our current one, we will need to pass callbacks all the way down.
+First way how we can achieve it is just to pass callback as an argument from external method, but it's a standard anti pattern that will create callbacks hell. What if we need 2 different mappings in this method? Or 5? And what if we want to build some another generic method that is going to use our current one, we will need to pass callbacks all the way down.
  
-Another approach is to use some simple switch inside of generic method. But even average application usually has hundreds of mappings, so it's going to be quite big switch statement. Plus switch statements aren't **extendable**...
+Another approach is to use some simple switch inside of generic method. But even average application usually has hundreds of mappings, so it's going to be a quite big switch statement. Plus switch statements aren't **extendable**...
 
 Switch statements or standard methods like PersonModel ConvertPersonToPersonModel(Person entity) can't be extended from outside. Let's say that you want to move described logic into some separated external library, this library doesn't know anything about your entities and models.
 
 So generic methods are required if we want to write easy extendable and reusable code.
 QueryMapping library provides the generic interface. Also it doesn't use any reflection.
 
-Ok, that's fine, but the same API is provided by widely used AutoMapper livrary, isn't it? Yes, that's true. AutoMapper provides great generic interface, but Automapper has a few drawbacks:
+Ok, that's fine, but the same API is provided by widely used AutoMapper library, isn't it? Yes, that's true. AutoMapper provides great generic interface, but AutoMapper also has a few drawbacks:
 
 1. Default AutoMapper behavior is killing one of the main goals of any mapping layer
 
-Default AutoMapper behavior maps fields using name conventions: fields with the same names will be mapped together. If we use this behavior then we just kill one of main advantages of mapping system - it's not strongly typed mapping. If property type, format or name will be changed, your code won't just work anymore and will fail in runtime.
+Default AutoMapper behavior maps fields using name conventions: fields with the same names will be mapped together. If we use this behavior then we just kill one of the main advantages of mapping systems - it's not strongly typed mapping. If property type, format or name are changed, your code won't just work anymore and will fail in runtime.
 
 2. Overcomplicated API 
 
-Let's assume we are going to avoid first point with AutoMapper and going to map properties between models explicitly.
+Let's assume we are going to avoid above described drawback using non-default AutoMapper behavior and going to map properties between models explicitly.
 ```C#
 cfg.CreateMap<CalendarEvent, CalendarEventForm>()
     .ForMember(dest => dest.EventDate, opt => opt.MapFrom(src => src.Date))
     .ForMember(dest => dest.EventHour, opt => opt.MapFrom(src => src.Hour))
     .ForMember(dest => dest.EventMinute, opt => opt.MapFrom(src => src.Minute))
 ```
-We've only mapped 3 fields here, but it looks really complex. API can be much simpler. 
+We've only mapped 3 fields here, but the code looks really complex. API can be much simpler. 
 
 3. Weakly typed conversions 
 
-Even when we use explicit mappings, it's not strongly typed and won't save us from error in runtime: 
+Even when we use explicit mappings, it's not strongly typed and won't save us from errors in runtime: 
 The next code will compile without problems even if YearString property can't be converted into Int type.
 ```C#
 cfg.CreateMap<CalendarEvent, CalendarEventForm>()
@@ -93,14 +93,14 @@ cfg.CreateMap<CalendarEvent, CalendarEventForm>()
 
 AutoMapper is known for using a lot of reflection. The same interface can be achieved without using reflection.
  
-5. Does not optimizaed for IQueryable interface
+5. Is not optimized for IQueryable interface
 
-AutoMapper is an object-object mapper. It's AutoMapper's advantage and disadvantage at the same time. On one had it's not tightly connected to IQueryable and can be used in projects that don't use Entity Framework at all, on another hand library that was written directly for usage with IQueryable interface will work better with IQueryable. QueryMapper also supports EF Context injections for the most complex cases when we need to write some custom joins or to do some optimization of generated sql code. 
+AutoMapper is an object-object mapper. It's AutoMapper's advantage and disadvantage at the same time. On one had it's not tightly connected to IQueryable and can be used in projects that don't use Entity Framework at all, on another hand library that was written directly for usage with IQueryable interface will work better with IQueryable. QueryMapper also supports EF Context injections for the most complex cases when we need to write some custom joins or to do some optimization for generated by EntityFramework sql code (which sometimes can be really ugly). 
 
 6. Doesn't support dynamic arguments inside of mapping
 
-With QueryMapper you can pass arguments into mapping and use these arguments inside of expression.
+With QueryMapper you can pass arguments into mappings and use these arguments inside of expressions.
 
-So is QueryMappings' goal to replace AutoMapper? No, it's definitely not. AutoMapper has other goal and project direction. AutoMapper's main goal is to reduce amount of code that developers have to write. QueryMappings' main goal is to provide easy to use and strongly-typed way to actually map models without reflection, even if you need to write more code with it. AutoMapper can be used with wide range of technologies, but isn't optimized for usage with IQueryable. QueryMappings can be used only with Entity Framework, but has a full number of advantages when working with IQueryable interface. 
+So is QueryMappings' goal to replace AutoMapper? No, it's definitely not. AutoMapper has other goal and project direction. AutoMapper's main goal is to reduce amount of code that developers have to write. QueryMappings' main goal is to provide easy to use and strongly-typed way to actually map models without reflection, even if you need to write more code with it. AutoMapper can be used with wide range of technologies, but it isn't optimized for usage with IQueryable. QueryMappings can be used only with Entity Framework, but has a full number of advantages when working with IQueryable interface. 
 
-In short - QueryMappings provides simple generic strongly typed interface optimized for IQueryable instances and without using reflection. 
+In short - QueryMappings provides simple generic strongly typed interface optimized for work with IQueryable interface and written without using reflection in runtime. 
