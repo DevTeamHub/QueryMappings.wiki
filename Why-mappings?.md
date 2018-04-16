@@ -1,6 +1,6 @@
 Why do we need mappings at all?
 
-Well, you may not need them if you have some small simple project that doesn't require a lot of maintenance and ability to make your code as much reusable and extendable as it's possible to improve development performance. 
+Well, you may not need them if you have some small simple project that doesn't require a lot of maintenance and ability to make your code as much reusable and extendable as it's possible to improve development efficiency. 
 
 But what if you have a lot of tasks that require modifications inside of already existing code base or database structure changes happen quite often? What if you need to do database optimizations and you are going to refactor your database structure, but your business logic shouldn't be changed? In small application it's not a big deal, but when application grows you need to have some architecture to provide the simplest and painful way to do it.
 
