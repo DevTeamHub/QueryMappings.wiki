@@ -47,7 +47,7 @@ public void SendRequest<TModel>(TModel model)
    // sending request here
 } 
 ```
- We can use both methods for every Entity and every Model in solution, because they are generic. Only one step that is left is how convert our TEntity to TModel. In generic context we can't just use simple methods like ConvertPersonIntoPersonModel. We need some generic method like ConvertEntityToModel<TEntity, TModel>:
+ We can use both methods for every Entity and every Model in solution, because they are generic. Only one step that is left is how to convert our TEntity to TModel. In generic context we can't just use simple methods like ConvertPersonIntoPersonModel. We need some generic method like ConvertEntityToModel<TEntity, TModel>:
 ```C#
 public TModel CovertEntityToModel<TEntity, TModel>(TEntity model) 
 {
