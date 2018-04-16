@@ -31,7 +31,7 @@ Well, it will work. But there is one problem with this code: it's not generic. W
 Let's say we have some table of data with pagination in it. When user press button we want to send data from the current page to some external API. 
 This task contains two subtasks: 
  1. get data from database for current page
- 2. Send this data to external API. API has its own format of input data.
+ 2. send this data to external API. API has its own format of input data.
 
 Pagination is a quite generic task by its definition: you need to grab data from database, apply different filters and Skip / Take arguments to extract only one page of data:
 ```C#
@@ -40,7 +40,7 @@ public IQueryable<TEntity> Pagination<TEntity>(int skip, int take)
    // pagination code goes here
 } 
 ```
-Sending request to external API is a general task too: we construct Business Model with the same format as requested by API and send this model using HttpClient:
+Sending request to external API is a generic task too: we construct Business Model with the same format as requested by API and send this model using HttpClient:
 ```C#
 public void SendRequest<TModel>(TModel model) 
 {
