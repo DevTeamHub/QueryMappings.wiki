@@ -33,7 +33,7 @@ This task contains two subtasks:
  1. get data from database for current page
  2. Send this data to external API. API has its own format of input data.
 
-Pagination is a quite general tasks: you need to grab data from database, apply different filters and Skip / Take arguments to extract only one page of data:
+Pagination is a quite generic task by its definition: you need to grab data from database, apply different filters and Skip / Take arguments to extract only one page of data:
 ```C#
 public IQueryable<TEntity> Pagination<TEntity>(int skip, int take) 
 {
