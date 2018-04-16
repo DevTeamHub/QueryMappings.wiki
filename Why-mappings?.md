@@ -26,7 +26,7 @@ public AddressModel ConvertAddressToAddressModel(Address entity)
 }
 ```
 
-Well, it will work. But there is one problem with this code: it's not generic. Why is it problem? If you are not going to build some reusable or extendable functionality with this code then there is no actually any problem. But what if you have some repetitive logic in your business layer, some logic that is the same for most of the entities. Generic code provides **reusability**.
+Well, it will work. But there is one problem with this code: it's not generic. Why is it a problem? If you are not going to build some reusable or extendable functionality using your code then there is no actually any problem. But what if you have some repetitive logic in your business layer, some logic that is the same for most of the entities. Generic code provides **reusability**.
 
 Let's say we have some table of data with pagination in it. When user press button we want to send data from the current page to some external API. 
 This task contains two subtasks: 
