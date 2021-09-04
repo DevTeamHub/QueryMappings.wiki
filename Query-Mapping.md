@@ -34,11 +34,3 @@ public MyService(IQueryMappingService<IDbContext> qmService)
 IQueryable<Appartments> query = ...;
 var list = _qmService.AsQuery<Appartment, AppartmentReviewsModel>(query).ToList();
 ```
-The important note is that context type is a required argument in this version of AsQuery method. You can have multiple contexts registered in your application, both implementing IDbContext interface, but registered with different interfaces. In Autofac this registration will look like:
-```C#
-services
-    .AddDbContext<ISecurityContext, SecurityContext>()
-    .AddDbContext<IRentalContext, RentalContext>()
-    .AddQueryMappings();
-``` 
-Different contexts are registered with different interfaces, so the correct one will be resolved and injected into the mapping.
