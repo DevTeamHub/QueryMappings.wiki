@@ -1,11 +1,9 @@
 Query Mapping is a mapping type that injects EF Context into mapping expression, so you can write more advanced and optimized queries.
 
-Query mapping is a function that takes 2 input arguments: source IQueryable instance and injected instance of EF Context. Returned expression describes how one model can be mapped to another model. 
-
-**ContextResolverFunction** should be registered to make it possible to inject EF Context. Please see how to register **ContextResolverFunction** [here](https://github.com/DevTeamHub/QueryMappings/wiki/Registration).
+Query mapping is a function that takes 2 input arguments: source IQueryable instance and injected instance of EF Context. The returned expression describes how one model can be mapped to another model. 
 
 ```C#
-MappingsList.Add<Appartment, AppartmentReviewsModel, IDbContext>((query, context) =>
+mapping.Add<Appartment, AppartmentReviewsModel, IDbContext>((query, context) =>
     from appartment in query
     join review in context.Set<Review>() on new { EntityId = appartment.Id, EntityTypeId = (int)EntityType.Appartment }
                                          equals new { EntityId = review.EntityId, EntityTypeId = review.EntityTypeId }
@@ -24,20 +22,23 @@ MappingsList.Add<Appartment, AppartmentReviewsModel, IDbContext>((query, context
         }).ToList()
     });
 ```
-In previous example context of type IDbContext will be injected in mapping function. Assuming that we are using Autofac as IoC container, ContextResolverFunction can be registered next way:
-```C#
-ContextResolver<IDbContext>.RegisterResolver(type => _container.ResolveKeyed<IDbContext>(type));
-```
-You can apply Query Mapping to a query by using one of AsQuery overloads:
-```C#
-IQueryable<Appartments> query = ...;
-var list = query.AsQuery<Appartment, AppartmentReviewsModel, IDbContext>(ContextType.Rental).ToList();
-```
-The important note is that context type is a required argument in this version of AsQuery method. You can have multiple contexts registered in your application, both implementing IDbContext interface, but registered with different keys. In Autofac this registration will look like:
-```C#
-builder.RegisterType<RentalContext>().As<IDbContext>().Keyed<IDbContext>(ContextType.Rental);
-builder.RegisterType<SecurityContext>().Keyed<IDbContext>(ContextType.Security);
-``` 
-Different contexts registered with different keys and **ContextResolverFunction** gets context key as an input argumen, so it will resolve context using passed into AsQuery method context key and will inject correct type of EF Context.
+In the previous example, the context of type IDbContext will be injected into the mapping function. 
 
-Even if application has only one context, context key is required argument.
+To inject context into your mapping you need to use a generic version of IQueryMappingService<TContext> interface, where TContext is the type of context or interface that the context implements. 
+```C#
+public MyService(IQueryMappingService<IDbContext> qmService)
+{
+    _qmService = qmService;
+}
+...
+IQueryable<Appartments> query = ...;
+var list = _qmService.AsQuery<Appartment, AppartmentReviewsModel>(query).ToList();
+```
+The important note is that context type is a required argument in this version of AsQuery method. You can have multiple contexts registered in your application, both implementing IDbContext interface, but registered with different interfaces. In Autofac this registration will look like:
+```C#
+services
+    .AddDbContext<ISecurityContext, SecurityContext>()
+    .AddDbContext<IRentalContext, RentalContext>()
+    .AddQueryMappings();
+``` 
+Different contexts are registered with different interfaces, so the correct one will be resolved and injected into the mapping.
