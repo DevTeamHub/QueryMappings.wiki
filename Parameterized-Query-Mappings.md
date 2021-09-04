@@ -2,7 +2,7 @@ Parameterized Query Mapping is a mapping type that injects EF Context into mappi
 
 Parameterized Query Mapping is a function that takes input arguments and returns function that takes 2 input arguments: source IQueryable instance and injected instance of EF Context. Returned expression describes how one model can be mapped to another model.
 ```C#
-MappingsList.Add<Building, BuildingStatisticsModel, BuildingArguments, IDbContext>(args =>
+mappings.Add<Building, BuildingStatisticsModel, BuildingArguments, IDbContext>(args =>
 {
     return (query, context) => 
         from building in query
@@ -25,5 +25,5 @@ To apply this type of mapping to IQueryable you need to use last overload of AsQ
 ```C#
 IQueryable<Building> query = ...;
 var arguments = new BuildingArguments { TargetResidentsAge= 18 };
-var list = query.AsQuery<Building, BuildingStatisticsModel, BuildingArguments, IDbContext>(arguments, ContextType.Rental).ToList();
+var list = _qmService.AsQuery<Building, BuildingStatisticsModel, BuildingArguments>(query, arguments).ToList();
 ```
