@@ -12,9 +12,9 @@ Every mapping is just a simple Expression that describes how we want to map one 
 ```C#
     public class AddressMappings : IMappingsStorage
     {
-        public void Setup()
+        public void Setup(IMappingsList mappings)
         {
-            MappingsList.Add<Address, AddressModel>(x => new AddressModel
+            mappings.Add<Address, AddressModel>(x => new AddressModel
             {
                 Id = x.Id,
                 BuildingNumber = x.BuildingNumber,
@@ -33,11 +33,16 @@ Just pass list of assemblies where your IMappingStorage implementations are loca
 ```C#
 MappingsConfiguration.Register(typeof(AddressMappings).Assembly);
 ```
-### 3. Apply mappings using AsQuery extension method
-
-Library provides IQueryable extension method - AsQuery. Use it to apply mapping to IQueryable interface:
+### 3. Inject IQueryMappingsService into constructor of you class
+```
+public MyService(IQueryMappingService qmService) 
+{
+    _qmService = qmService;
+}
+```
+### 4. Apply mappings using AsQuery method
 ```C#
 IQueryable<Address> query = ...
-List<AddressModel> models = query.AsQuery<Address, AddressModel>().ToList(); 
+List<AddressModel> models = _qmService.AsQuery<Address, AddressModel>(query).ToList(); 
 ```
 
