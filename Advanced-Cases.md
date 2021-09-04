@@ -5,7 +5,7 @@ If you know everything that you can accomplish with IQueryable interface then yo
   Entity Framework gives you ability to not use joins in 90% of the cases. You just need to have all Navigation Properties in place and IQueryable will generate all necessary joins itself. Also when we do mapping to some external model, we avoid possible problems and performance drawbacks connected with Lazy Loading (in this case we don't have any Lazy Loading):
 
 ```C#
-MappingsList.Add<Building, BuildingModel, IDbContext>(MappingsNames.BuildingWithReviews, (query, context) => 
+mappings.Add<Building, BuildingModel, IDbContext>(MappingsNames.BuildingWithReviews, (query, context) => 
     from building in query
     join review in context.Set<Review>() on new { EntityId = building.Id, EntityTypeId = (int) EntityType.Building } 
                                          equals new { EntityId = review.EntityId, EntityTypeId = review.EntityTypeId }
