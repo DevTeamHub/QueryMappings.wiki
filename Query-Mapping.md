@@ -3,7 +3,7 @@ Query Mapping is a mapping type that injects EF Context into mapping expression,
 Query mapping is a function that takes 2 input arguments: source IQueryable instance and injected instance of EF Context. The returned expression describes how one model can be mapped to another model. 
 
 ```C#
-mapping.Add<Appartment, AppartmentReviewsModel, IDbContext>((query, context) =>
+mappings.Add<Appartment, AppartmentReviewsModel, IDbContext>((query, context) =>
     from appartment in query
     join review in context.Set<Review>() on new { EntityId = appartment.Id, EntityTypeId = (int)EntityType.Appartment }
                                          equals new { EntityId = review.EntityId, EntityTypeId = review.EntityTypeId }
