@@ -1,19 +1,19 @@
 In some cases you will need more than one way to map one model to another. In this case direction of mapping (From -> To) is not enough to resolve correct mapping. You can give names to the mappings and use this names when you apply mapping to IQueryable instance:
 ```C#
-MappingsList.Add<Address, AddressSummaryModel>(MappingsNames.ExtendedAddressFormat, x => new AddressSummaryModel
+mappings.Add<Address, AddressSummaryModel>(MappingsNames.ExtendedAddressFormat, x => new AddressSummaryModel
 {
     Id = x.Id,
     Address = x.BuildingNumber + " " + x.Street + ", " + x.City + ", " + x.State + ", " + x.Country + ", " + x.ZipCode
 });
 
-MappingsList.Add<Address, AddressSummaryModel>(MappingsNames.ShortAddressFormat, x => new AddressSummaryModel
+mappings.Add<Address, AddressSummaryModel>(MappingsNames.ShortAddressFormat, x => new AddressSummaryModel
 {
     Id = x.Id,
     Address = x.BuildingNumber + " " + x.Street + ", " + x.City 
 });
 
 IQueryable<Address> query = ...;
-var list = query.AsQuery<Address, AddressSummaryModel>(MappingsNames.ShortAddressFormat).ToList();
+var list = _qmService.AsQuery<Address, AddressSummaryModel>(MappingsNames.ShortAddressFormat).ToList();
 ```
 Every type of mapping can be registered as Named Mapping and every overload of AsQuery method takes additional non-required argument "name".
 
