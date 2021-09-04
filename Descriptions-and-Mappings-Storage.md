@@ -4,7 +4,7 @@ Before you can start using mappings you need to **describe** and to **register**
 
 MappingsList class is used to describe mappings. You can use its **Add<TFrom, TTo>** method to describe new mapping:
 ```C#
-MappingsList.Add<Address, AddressModel>(x => new AddressModel
+mappings.Add<Address, AddressModel>(x => new AddressModel
 {
     Id = x.Id,
     BuildingNumber = x.BuildingNumber,
@@ -24,7 +24,7 @@ Storage is a class that implements IMappingsStorage interface. This interface is
 ```C#
 public interface IMappingsStorage
 {
-    void Setup();
+    void Setup(IMappingsList mappings);
 }
 ``` 
 You can have whatever you want number of IMappingsStorage implementations. Theoretically you can even have only one IMappingsStorage implementation with hundreds of mappings in it, but it will be really difficult to navigate in such a big class. The rule of thumb is to separate your mappings by some logical criteria. In most of the cases you will have more than one mapping for every Entity. So it's a good idea to have a separate Storage for every Entity you have.
@@ -32,9 +32,9 @@ You can have whatever you want number of IMappingsStorage implementations. Theor
 ```C#
     public class AddressMappings: IMappingsStorage
     {
-        public void Setup()
+        public void Setup(IMappingsList mappings)
         {
-            MappingsList.Add<Address, AddressModel>(x => new AddressModel
+            mappings.Add<Address, AddressModel>(x => new AddressModel
             {
                 Id = x.Id,
                 BuildingNumber = x.BuildingNumber,
@@ -45,7 +45,7 @@ You can have whatever you want number of IMappingsStorage implementations. Theor
                 ZipCode = x.ZipCode
             });
 
-            MappingsList.Add<Address, AddressSummaryModel>(x => new AddressSummaryModel
+            mappings.Add<Address, AddressSummaryModel>(x => new AddressSummaryModel
             {
                 Id = x.Id,
                 Address = x.BuildingNumber + " " + x.Street + ", " + x.City + ", " + x.State
@@ -55,9 +55,9 @@ You can have whatever you want number of IMappingsStorage implementations. Theor
 
     public class AppartmentMappings: IMappingsStorage
     {
-        public void Setup()
+        public void Setup(IMappingsList mappings)
         {
-            MappingsList.Add<Appartment, AppartmentModel>(args => 
+            mappings.Add<Appartment, AppartmentModel>(args => 
             {
                 return x => new AppartmentModel
                 {
