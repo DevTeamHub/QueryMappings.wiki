@@ -4,7 +4,7 @@ Expression Mapping is the simplest mapping from these 4. But in 90% of all cases
 
 Expression mapping is a simple expression and describes how one model can be mapped to another:
 ```C#
-MappingsList.Add<Address, AddressModel>(x => new AddressModel
+mappings.Add<Address, AddressModel>(x => new AddressModel
 {
     Id = x.Id,
     BuildingNumber = x.BuildingNumber,
@@ -15,7 +15,7 @@ MappingsList.Add<Address, AddressModel>(x => new AddressModel
     ZipCode = x.ZipCode
 });
 
-MappingsList.Add<Appartment, AppartmentShortModel>(x => new AppartmentShortModel
+mappings.Add<Appartment, AppartmentShortModel>(x => new AppartmentShortModel
 {
     Id = x.Id,
     Floor = x.Floor,
@@ -28,7 +28,7 @@ MappingsList.Add<Appartment, AppartmentShortModel>(x => new AppartmentShortModel
 You can apply mapping to IQueryable by using IQueryable extension method AsQuery:
 ```C#
 IQueryable<Appartments> query = ...;
-var list = query.AsQuery<Appartment, AppartmentShortModel>().ToList();
+var list = _qmService.AsQuery<Appartment, AppartmentShortModel>(query).ToList();
 ``` 
 
 To see more advanced examples please check [Advanced cases](https://github.com/DevTeamHub/QueryMappings/wiki/Advanced-Cases)
