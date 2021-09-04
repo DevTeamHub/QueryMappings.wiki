@@ -8,14 +8,20 @@ To register all mappings you need to use method **Register** of **MappingsConfig
 MappingsConfiguration.Register(typeof(AddressMappings).Assembly, typeof(AppartmentMappings).Assembly);
 ```  
 
-One of special features of QueryMappins library is to be able to inject Entity Framework context into some of your mappings. QueryMappings doesn't know anything about DI container that you are using, so you have to provide **ContextResolverFunction** if you want to be able to inject context in your mappings.
+There is also a special **DevTeam.QueryMappings.AspNetCore** package, which helps easier integrate QueryMappings in Asp.NET Core projects:
+```C#
+public void ConfigureServices(IServiceCollection services)
+{
+    ...
+    services.AddQueryMappings();
+    ...
+}
 
-Let's assume that our EF Context implements IDbContext interface and registered with Autofac next way:
-```C#
-builder.RegisterType<RentalContext>().As<IDbContext>().Keyed<IDbContext>(ContextType.Rental).InstancePerRequest();
-```
-In this case we can provide the next **ContextResolverFunction**
-```C#
-ContextResolver<IDbContext>.RegisterResolver(type => _container.ResolveKeyed<IDbContext>(type));
+public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+{
+    ...
+    app.UseQueryMappings(typeof(CountryMappings).Assembly);
+    ...
+}
 ```
  
