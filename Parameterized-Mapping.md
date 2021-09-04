@@ -2,7 +2,7 @@ Parameterized Mapping is a mapping type that can take input arguments and you ca
 
 Parameterized mapping is a function that takes input arguments as a model and returns expression. Returned expression describes how one model can be mapped to another model: 
 ```C#
-MappingsList.Add<Appartment, AppartmentModel, AppartmentsArguments>(args =>
+mapping.Add<Appartment, AppartmentModel, AppartmentsArguments>(args =>
 {
     return x => new AppartmentModel
     {
@@ -20,6 +20,6 @@ You can apply Parameterized Mapping to a query by using one of AsQuery overloads
 ```C#
 IQueryable<Appartments> query = ...;
 var arguments = new AppartmentsArguments { UnitOfMeasure = "sq ft" };
-var list = query.AsQuery<Appartment, AppartmentShortModel, AppartmentsArguments>(arguments).ToList();
+var list = _qmService.AsQuery<Appartment, AppartmentShortModel, AppartmentsArguments>(query, arguments).ToList();
 ```
 To see more advanced examples please check [Advanced Mappings](https://github.com/DevTeamHub/QueryMappings/wiki/Advanced-Cases)
