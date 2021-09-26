@@ -33,9 +33,9 @@ Just pass list of assemblies where your IMappingStorage implementations are loca
 ```C#
 MappingsConfiguration.Register(typeof(AddressMappings).Assembly);
 ```
-### 3. Inject IQueryMappingsService into constructor of you class
+### 3. Inject IMappingsService into constructor of you class
 ```
-public MyService(IQueryMappingService qmService) 
+public MyService(IMappingService qmService) 
 {
     _qmService = qmService;
 }
